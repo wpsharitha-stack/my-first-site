@@ -1,0 +1,21 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/quotes",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/quotes.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/quotes",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/quotes.js:onRequestPost"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

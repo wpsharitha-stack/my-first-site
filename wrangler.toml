@@ -1,0 +1,9 @@
+name = "my-first-site"
+pages_build_output_dir = "."
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "inspiration-db"
+database_id = "0d990479-80a9-41c9-93a1-13e8819f80fe"

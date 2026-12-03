@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Inspiration Wall - Share & Read Quotes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Daily Inspiration Wall</h1>
+        <p>Read inspiring thoughts or share your own with the world.</p>
+    </header>
+
+    <main class="container">
+        <!-- AdSense Ad Placeholder -->
+        <div class="ad-box">Advertisement Space (Google AdSense)</div>
+
+        <!-- Quote Submit Form -->
+        <section class="form-section">
+            <h2>Share a Quote</h2>
+            <form id="quoteForm">
+                <input type="text" id="author" placeholder="Author Name (e.g., Mark Twain)" required>
+                <textarea id="quoteText" placeholder="Write your inspiring quote here..." rows="3" required></textarea>
+                <button type="submit" id="submitBtn">Post Quote</button>
+            </form>
+        </section>
+
+        <!-- Quotes Display Section -->
+        <section class="quotes-section">
+            <h2>Recent Quotes</h2>
+            <div id="quotesList" class="quotes-grid">
+                <p>Loading quotes...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Daily Inspiration Wall. All rights reserved.</p>
+        <nav>
+            <a href="#">About Us</a> | 
+            <a href="#">Privacy Policy</a> | 
+            <a href="#">Contact</a>
+        </nav>
+    </footer>
+
+    <script>
+        const form = document.getElementById('quoteForm');
+        const quotesList = document.getElementById('quotesList');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Database එකෙන් quotes අරන් පෙන්නන function එක
+        async function loadQuotes() {
+            try {
+                const res = await fetch('/api/quotes');
+                const quotes = await res.json();
+                quotesList.innerHTML = '';
+                
+                quotes.forEach(q => {
+                    const card = document.createElement('div');
+                    card.className = 'quote-card';
+                    card.innerHTML = `
+                        <p class="quote-text">"${q.text}"</p>
+                        <p class="quote-author">- ${q.author}</p>
+                    `;
+                    quotesList.appendChild(card);
+                });
+            } catch (err) {
+                quotesList.innerHTML = '<p>Failed to load quotes.</p>';
+            }
+        }
+
+        // අලුත් quote එකක් database එකට යවන function එක
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Posting...';
+
+            const author = document.getElementById('author').value;
+            const text = document.getElementById('quoteText').value;
+
+            await fetch('/api/quotes', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ author, text })
+            });
+
+            form.reset();
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Post Quote';
+            loadQuotes(); // List එක refresh කරනවා
+        });
+
+        loadQuotes();
+    </script>
+</body>
+</html>
