@@ -10,3 +10,8 @@ directory = "."
 binding = "DB"
 database_name = "inspiration-db"
 database_id = "0d990479-80a9-41c9-93a1-13e8819f80fe"
+
+
+[[previews.d1_databases]]
+binding = "DB"
+database_id = "0d990479-80a9-41c9-93a1-13e8819f80fe"
